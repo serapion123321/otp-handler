@@ -6,15 +6,15 @@ import 'package:otp_package/infrastructure/otp_repository.dart';
 class OTPController extends GetxController {
   static late Timer timer;
   
-  void createOTPGenerate(
-    String apiUrl,
-    String token,
-    String apiKeyOTP,
-    String phoneNumber,
+  void createOTPGenerate({
+    required String apiUrl,
+    required String token,
+    required String apiKeyOTP,
+    required String phoneNumber,
     String? tokenCompanyOTP,
     String? wordOTP,
     dynamic routeDestination,
-  ) async {
+  }) async {
     Map<String, dynamic> paramBody = {
       "token": token,
       "apiKeyOtp": apiKeyOTP,
