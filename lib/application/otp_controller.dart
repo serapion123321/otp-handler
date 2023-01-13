@@ -45,8 +45,8 @@ class OTPController extends GetxController {
 
     OTPVar.respDto = await OTPRepository().createOTPGenerate(apiUrl, paramBody);
     if (OTPVar.respDto.status == 200) {
-      setOTPTimerStart();
       Get.back();
+      setOTPTimerStart();
       routeDestination;
     } else {
       Get.back();
