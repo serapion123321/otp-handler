@@ -8,27 +8,11 @@ class OTPController extends GetxController {
   static late Timer timer;
 
   void setOTPTimerStart() {
-    OTPVar.isOverTime = false;
     OTPVar.seconds = 60;
-    timer = Timer.periodic(
-      const Duration(seconds: 1),
-      (Timer timer) async {
-        if (OTPVar.seconds > 0) {
-          OTPVar.seconds--;
-          update();
-        } else {
-          timer.cancel();
-          OTPVar.isOverTime = true;
-          update();
-        }
-      },
-    );
     update();
   }
 
   void setOTPTimerStop() {
-    timer.cancel();
-    OTPVar.isOverTime = true;
     OTPVar.seconds = 0;
     update();
   }
@@ -61,7 +45,6 @@ class OTPController extends GetxController {
 
     OTPVar.respDto = await OTPRepository().createOTPGenerate(apiUrl, paramBody);
     if (OTPVar.respDto.status == 200) {
-      setOTPTimerStart();
       Get.back();
       routeDestination;
     } else {
