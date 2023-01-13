@@ -6,41 +6,6 @@ import 'package:otp_package/presentation/dialog/otp_dialog.dart';
 
 class OTPController extends GetxController {
   static late Timer timer;
-  
-  void createOTPGenerate({
-    dynamic loadingState,
-    required String apiUrl,
-    required String token,
-    required String apiKeyOTP,
-    required String phoneNumber,
-    String? tokenCompanyOTP,
-    String? wordOTP,
-    dynamic routeDestination,
-  }) async {
-    Map<String, dynamic> paramBody = {
-      "token": token,
-      "apiKeyOtp": apiKeyOTP,
-      "mobile": phoneNumber,
-      "number": true,
-      "companyToken": tokenCompanyOTP,
-      "type": "Unofficial",
-      "message": wordOTP,
-      "length": 6,
-    };
-
-    OTPVar.respDto = await OTPRepository().createOTPGenerate(apiUrl, paramBody);
-    if (OTPVar.respDto.status == 200) {
-      loadingState ?? OTPDialog.loading();
-      setOTPTimerStart();
-      Get.back();
-      routeDestination;
-    } else {
-      Get.back(); 
-      // Snackbar.failed(header: 'Gagal!', detail: OTPVar.universalDto.message);
-    }
-
-    update();
-  }
 
   void setOTPTimerStart() {
     OTPVar.isOverTime = false;
@@ -66,5 +31,70 @@ class OTPController extends GetxController {
     OTPVar.isOverTime = true;
     OTPVar.seconds = 0;
     update();
+  }
+
+  void createOTPGenerate({
+    dynamic loadingState,
+    required String apiUrl,
+    required String token,
+    required String apiKeyOTP,
+    required String phoneNumber,
+    String? tokenCompanyOTP,
+    String? wordOTP,
+    dynamic routeDestination,
+  }) async {
+    Map<String, dynamic> paramBody = {
+      "token": token,
+      "apiKeyOtp": apiKeyOTP,
+      "mobile": phoneNumber,
+      "number": true,
+      "companyToken": tokenCompanyOTP,
+      "type": "Unofficial",
+      "message": wordOTP,
+      "length": 6,
+    };
+    if (loadingState == null) {
+      OTPDialog.loading(title: "Loading!", message: "Sedang proses meminta kode OTP");
+    } else {
+      loadingState;
+    }
+
+    OTPVar.respDto = await OTPRepository().createOTPGenerate(apiUrl, paramBody);
+    if (OTPVar.respDto.status == 200) {
+      setOTPTimerStart();
+      Get.back();
+      routeDestination;
+    } else {
+      Get.back();
+      // Snackbar.failed(header: 'Gagal!', detail: OTPVar.universalDto.message);
+    }
+
+    update();
+  }
+
+  void createOTPValidation({
+    required String apiUrl,
+    required String otpCode,
+    required String phoneNumber,
+    required String guid,
+    required String apiKeyOTP,
+    dynamic routeDestination,
+  }) async {
+    OTPDialog.loading(title: "Validasi OTP", message: "Sedang proses validasi kode OTP");
+    
+    Map<String, dynamic> paramBody = {
+      "mobile": phoneNumber,
+      "otp": otpCode,
+      "guid": guid
+    };
+
+    OTPVar.respDto = await OTPRepository().createOTPValidation(apiUrl, paramBody, apiKeyOTP);
+    if (OTPVar.respDto.status == 200) {
+      setOTPTimerStop();
+      Get.back(); 
+      routeDestination;
+    } else {
+      Get.back();
+    }
   }
 }
