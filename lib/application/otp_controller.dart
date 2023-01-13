@@ -54,7 +54,7 @@ class OTPController extends GetxController {
       "length": 6,
     };
     if (loadingState == null) {
-      OTPDialog.loading(title: "Loading!", message: "Sedang proses meminta kode OTP");
+      OTPDialog.loading(title: "Loading!", message: "Sedang proses meminta \nkode OTP");
     } else {
       loadingState;
     }
@@ -80,7 +80,7 @@ class OTPController extends GetxController {
     required String apiKeyOTP,
     dynamic routeDestination,
   }) async {
-    OTPDialog.loading(title: "Validasi OTP", message: "Sedang proses validasi kode OTP");
+    OTPDialog.loading(title: "Validasi OTP", message: "Sedang proses validasi \nkode OTP");
     
     Map<String, dynamic> paramBody = {
       "mobile": phoneNumber,
