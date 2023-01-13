@@ -1,11 +1,10 @@
-import 'dart:async';
 import 'package:get/get.dart';
 import 'package:otp_package/application/otp_var.dart';
 import 'package:otp_package/infrastructure/otp_repository.dart';
 import 'package:otp_package/presentation/dialog/otp_dialog.dart';
 
 class OTPController extends GetxController {
-  static late Timer timer;
+  // static late Timer timer;
 
   void setOTPTimerStart() {
     OTPVar.seconds = 60;
