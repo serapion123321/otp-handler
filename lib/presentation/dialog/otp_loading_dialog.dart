@@ -27,6 +27,7 @@ class OTPLoadingDialog extends StatelessWidget {
               color: Colors.white,
               borderRadius: BorderRadius.circular(8)
             ),
+            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
