@@ -42,6 +42,7 @@ class OTPLoadingDialog extends StatelessWidget {
                   margin: const EdgeInsets.only(bottom: 6),
                   child: Text(
                     title,
+                    textAlign: TextAlign.center,
                     style: const TextStyle(
                       decoration: TextDecoration.none,
                       color: Colors.black87,
@@ -53,6 +54,7 @@ class OTPLoadingDialog extends StatelessWidget {
                 ),
                 Text(
                   message,
+                  textAlign: TextAlign.center,
                   style: const TextStyle(
                     decoration: TextDecoration.none,
                     color: Colors.black54,
