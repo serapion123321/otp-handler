@@ -122,7 +122,7 @@ class OTPController extends GetxController {
         Get.back();
         OTPVar.isLoading = false;
         if (setRoute != null) {
-          Get.offNamed(setRoute);
+          setRoute;
         }
       });
     } else {
