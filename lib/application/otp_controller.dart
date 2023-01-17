@@ -118,11 +118,13 @@ class OTPController extends GetxController {
     var result = await OTPRepository().createOTPValidation(apiUrl, paramBody, apiKeyOTP);
     if (result.status == 200) {
       setOTPTimerStop();
-      Get.back();
-      OTPVar.isLoading = false;
-      if (setRoute != null) {
-        Get.offNamed(setRoute);
-      }
+      Future.delayed(Duration(seconds: 1), () {
+        Get.back();
+        OTPVar.isLoading = false;
+        if (setRoute != null) {
+          Get.offNamed(setRoute);
+        }
+      });
     } else {
       if (failedType == 'snackbar') {
         Get.close(failedCloseTimes);
