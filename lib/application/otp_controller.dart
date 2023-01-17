@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:otp_package/application/otp_var.dart';
 import 'package:otp_package/infrastructure/otp_repository.dart';
 import 'package:otp_package/presentation/dialog/otp_dialog.dart';
+import 'package:otp_package/presentation/snackbar/snackbar.dart';
 
 class OTPController extends GetxController {
   static late Timer timer;
@@ -52,9 +54,11 @@ class OTPController extends GetxController {
     required String phoneNumber,
     String? tokenCompanyOTP,
     String? wordOTP,
-    dynamic routeDestination,
+    dynamic successDestination,
     int failedCloseTimes = 1,
-    dynamic failedSnackbar,
+    String? failedType = 'snackbar',
+    Color? failedTypeColor,
+    dynamic failedDestination,
   }) async {
     Map<String, dynamic> paramBody = {
       "token": token,
@@ -76,10 +80,14 @@ class OTPController extends GetxController {
     if (result.status == 200) {
       Get.back();
       setOTPTimerStart();
-      routeDestination;
+      successDestination;
     } else {
       Get.close(failedCloseTimes);
-      failedSnackbar;
+      if (failedType == 'snackbar') {
+        Snackbar.failed(title: "Gagal", message: result.message, color: failedTypeColor);
+      } else {
+        OTPDialog.failed(title: "Gagal", message: result.message);
+      };
     }
 
     update();
@@ -91,9 +99,11 @@ class OTPController extends GetxController {
     required String phoneNumber,
     required String guid,
     required String apiKeyOTP,
-    dynamic routeDestination,
+    dynamic successDestination,
     int failedCloseTimes = 1,
-    dynamic failedSnackbar,
+    String? failedType = 'snackbar',
+    Color? failedTypeColor,
+    dynamic failedDestination,
   }) async {
     OTPDialog.loading(title: "Validasi OTP", message: "Sedang proses validasi \nkode OTP");
     
@@ -107,10 +117,14 @@ class OTPController extends GetxController {
     if (result.status == 200) {
       setOTPTimerStop();
       Get.back(); 
-      routeDestination;
+      successDestination;
     } else {
       Get.close(failedCloseTimes);
-      failedSnackbar;
+      if (failedType == 'snackbar') {
+        Snackbar.failed(title: "Gagal", message: result.message, color: failedTypeColor);
+      } else {
+        OTPDialog.failed(title: "Gagal", message: result.message);
+      };
     }
   }
 }
