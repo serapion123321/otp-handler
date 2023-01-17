@@ -100,13 +100,12 @@ class OTPController extends GetxController {
     required String phoneNumber,
     required String guid,
     required String apiKeyOTP,
-    void onRoute,
-    void onController,
     int failedCloseTimes = 1,
     String? failedType = 'snackbar',
     Color? failedTypeColor,
     dynamic failedDestination,
   }) async {
+    OTPVar.isLoading = true;
     OTPDialog.loading(title: "Validasi OTP", message: "Sedang proses validasi \nkode OTP");
     
     Map<String, dynamic> paramBody = {
@@ -118,9 +117,8 @@ class OTPController extends GetxController {
     OTPVar.respValidateDto = await OTPRepository().createOTPValidation(apiUrl, paramBody, apiKeyOTP);
     if (OTPVar.respValidateDto.status == 200) {
       setOTPTimerStop();
-      Get.back(); 
-      onRoute;
-      onController;
+      Get.back();
+      OTPVar.isLoading = false;
     } else {
       if (failedType == 'snackbar') {
         Get.close(failedCloseTimes);
@@ -129,6 +127,7 @@ class OTPController extends GetxController {
         Get.back();
         OTPDialog.failed(title: "Gagal!", message: OTPVar.respValidateDto.message, onPressed: () => Get.close(failedCloseTimes));
       };
+      OTPVar.isLoading = false;
     }
   }
 }
