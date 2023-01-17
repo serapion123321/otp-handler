@@ -100,7 +100,7 @@ class OTPController extends GetxController {
     required String phoneNumber,
     required String guid,
     required String apiKeyOTP,
-    dynamic setRoute,
+    String? setRoute,
     int failedCloseTimes = 1,
     String? failedType = 'snackbar',
     Color? failedTypeColor,
@@ -122,7 +122,7 @@ class OTPController extends GetxController {
         Get.back();
         OTPVar.isLoading = false;
         if (setRoute != null) {
-          setRoute;
+          Get.offNamed(setRoute);
         }
       });
     } else {
