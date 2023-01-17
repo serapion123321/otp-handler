@@ -31,7 +31,7 @@ class OTPRepository implements IOTPRepository {
       options: Options(
         headers: {
           "content-type": "application/json",
-          "Authorization": "Basic ${base64.encode(utf8.encode('hjex2:${paramBody["apiKeyOtp"]}'))}",
+          "Authorization": "Basic ${base64.encode(utf8.encode('hjex2:$paramApiKeyOTP'))}",
           "Accept": "/"
         }
       )
