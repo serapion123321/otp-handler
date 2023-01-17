@@ -100,7 +100,7 @@ class OTPController extends GetxController {
     required String phoneNumber,
     required String guid,
     required String apiKeyOTP,
-    String? setRoute,
+    dynamic setRoute,
     int failedCloseTimes = 1,
     String? failedType = 'snackbar',
     Color? failedTypeColor,
