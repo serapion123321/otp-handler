@@ -95,6 +95,7 @@ class OTPController extends GetxController {
     
     Map<String, dynamic> paramBody = {
       "mobile": phoneNumber,
+      "apiKeyOtp": apiKeyOTP,
       "otp": otpCode,
       "guid": guid
     };
