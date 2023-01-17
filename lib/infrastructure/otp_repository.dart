@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:otp_package/domain/i_otp_repository.dart';
-import 'package:otp_package/infrastructure/dto/otp_resp_dto.dart';
+import 'package:otp_package/infrastructure/dto/response_dto.dart';
 
 class OTPRepository implements IOTPRepository {
   @override
-  Future<OTPRespDto> createOTPGenerate(String paramUrl, Map<String, dynamic> paramBody) {
+  Future<ResponseDto> createOTPGenerate(String paramUrl, Map<String, dynamic> paramBody) {
     return Dio().post(
       paramUrl,
       data: paramBody,
@@ -17,14 +17,14 @@ class OTPRepository implements IOTPRepository {
         }
       )
     ).then((value) async {
-      return OTPRespDto(status: value.statusCode!, message: value.data['detail'] ?? '', data: value.data);
+      return ResponseDto(status: value.statusCode!, message: value.data['detail'] ?? '', data: value.data);
     }).onError((DioError e, stackTrace) async {
-      return OTPRespDto(status: e.response!.statusCode!, message: e.response!.data['detail'] ?? "Masalah tidak diketahui", data: null);
+      return ResponseDto(status: e.response!.statusCode!, message: e.response!.data['detail'] ?? "Masalah tidak diketahui", data: null);
     });
   }
   
   @override
-  Future<OTPRespDto> createOTPValidation(String paramUrl, Map<String, dynamic> paramBody, String paramApiKeyOTP) async {
+  Future<ResponseDto> createOTPValidation(String paramUrl, Map<String, dynamic> paramBody, String paramApiKeyOTP) async {
     return Dio().post(
       paramUrl,
       data: paramBody,
@@ -36,9 +36,9 @@ class OTPRepository implements IOTPRepository {
         }
       )
     ).then((value) async {
-      return OTPRespDto(status: value.statusCode!, message: value.data['detail'] ?? '', data: value.data);
+      return ResponseDto(status: value.statusCode!, message: value.data['detail'] ?? '', data: value.data);
     }).onError((DioError e, stackTrace) async {
-      return OTPRespDto(status: e.response!.statusCode!, message: e.response!.data['detail'] ?? "Masalah tidak diketahui", data: null);
+      return ResponseDto(status: e.response!.statusCode!, message: e.response!.data['detail'] ?? "Masalah tidak diketahui", data: null);
     });
   }
   

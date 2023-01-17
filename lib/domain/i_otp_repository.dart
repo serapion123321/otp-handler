@@ -1,6 +1,6 @@
-import 'package:otp_package/infrastructure/dto/otp_resp_dto.dart';
+import 'package:otp_package/infrastructure/dto/response_dto.dart';
 
 abstract class IOTPRepository {
-  Future<OTPRespDto> createOTPGenerate(String paramUrl, Map<String, dynamic> paramBody);
-  Future<OTPRespDto> createOTPValidation(String paramUrl, Map<String, dynamic> paramBody, String paramApiKeyOTP);
+  Future<ResponseDto> createOTPGenerate(String paramUrl, Map<String, dynamic> paramBody);
+  Future<ResponseDto> createOTPValidation(String paramUrl, Map<String, dynamic> paramBody, String paramApiKeyOTP);
 }
