@@ -76,18 +76,18 @@ class OTPController extends GetxController {
       loadingState;
     }
 
-    var result = await OTPRepository().createOTPGenerate(apiUrl, paramBody);
-    if (result.status == 200) {
+    OTPVar.respGenerateDto = await OTPRepository().createOTPGenerate(apiUrl, paramBody);
+    if (OTPVar.respGenerateDto.status == 200) {
       Get.back();
       setOTPTimerStart();
       successDestination;
     } else {
       if (failedType == 'snackbar') {
         Get.close(failedCloseTimes);
-        Snackbar.failed(title: "Gagal!", message: result.message, color: failedTypeColor);
+        Snackbar.failed(title: "Gagal!", message: OTPVar.respGenerateDto.message, color: failedTypeColor);
       } else {
         Get.back();
-        OTPDialog.failed(title: "Gagal!", message: result.message, onPressed: () => Get.close(failedCloseTimes));
+        OTPDialog.failed(title: "Gagal!", message: OTPVar.respGenerateDto.message, onPressed: () => Get.close(failedCloseTimes));
       };
     }
 
@@ -115,8 +115,8 @@ class OTPController extends GetxController {
       "guid": guid
     };
 
-    var result = await OTPRepository().createOTPValidation(apiUrl, paramBody, apiKeyOTP);
-    if (result.status == 200) {
+    OTPVar.respValidateDto = await OTPRepository().createOTPValidation(apiUrl, paramBody, apiKeyOTP);
+    if (OTPVar.respValidateDto.status == 200) {
       setOTPTimerStop();
       Get.back(); 
       onRoute;
@@ -124,10 +124,10 @@ class OTPController extends GetxController {
     } else {
       if (failedType == 'snackbar') {
         Get.close(failedCloseTimes);
-        Snackbar.failed(title: "Gagal!", message: result.message, color: failedTypeColor);
+        Snackbar.failed(title: "Gagal!", message: OTPVar.respValidateDto.message, color: failedTypeColor);
       } else {
         Get.back();
-        OTPDialog.failed(title: "Gagal!", message: result.message, onPressed: () => Get.close(failedCloseTimes));
+        OTPDialog.failed(title: "Gagal!", message: OTPVar.respValidateDto.message, onPressed: () => Get.close(failedCloseTimes));
       };
     }
   }
