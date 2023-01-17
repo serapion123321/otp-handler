@@ -100,7 +100,7 @@ class OTPController extends GetxController {
     required String phoneNumber,
     required String guid,
     required String apiKeyOTP,
-    Future<void>? setRoute,
+    String? setRoute,
     int failedCloseTimes = 1,
     String? failedType = 'snackbar',
     Color? failedTypeColor,
@@ -115,19 +115,21 @@ class OTPController extends GetxController {
       "guid": guid
     };
 
-    OTPVar.respValidateDto = await OTPRepository().createOTPValidation(apiUrl, paramBody, apiKeyOTP);
-    if (OTPVar.respValidateDto.status == 200) {
+    var result = await OTPRepository().createOTPValidation(apiUrl, paramBody, apiKeyOTP);
+    if (result.status == 200) {
       setOTPTimerStop();
       Get.back();
       OTPVar.isLoading = false;
-      await setRoute;
+      if (setRoute != null) {
+        Get.offNamed(setRoute);
+      }
     } else {
       if (failedType == 'snackbar') {
         Get.close(failedCloseTimes);
-        Snackbar.failed(title: "Gagal!", message: OTPVar.respValidateDto.message, color: failedTypeColor);
+        Snackbar.failed(title: "Gagal!", message: result.message, color: failedTypeColor);
       } else {
         Get.back();
-        OTPDialog.failed(title: "Gagal!", message: OTPVar.respValidateDto.message, onPressed: () => Get.close(failedCloseTimes));
+        OTPDialog.failed(title: "Gagal!", message: result.message, onPressed: () => Get.close(failedCloseTimes));
       };
       OTPVar.isLoading = false;
     }
