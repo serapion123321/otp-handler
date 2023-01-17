@@ -82,11 +82,12 @@ class OTPController extends GetxController {
       setOTPTimerStart();
       successDestination;
     } else {
-      Get.close(failedCloseTimes);
       if (failedType == 'snackbar') {
+        Get.close(failedCloseTimes);
         Snackbar.failed(title: "Gagal", message: result.message, color: failedTypeColor);
       } else {
-        OTPDialog.failed(title: "Gagal", message: result.message);
+        Get.back();
+        OTPDialog.failed(title: "Gagal", message: result.message, onPressed: () => Get.close(failedCloseTimes));
       };
     }
 
@@ -119,11 +120,12 @@ class OTPController extends GetxController {
       Get.back(); 
       successDestination;
     } else {
-      Get.close(failedCloseTimes);
       if (failedType == 'snackbar') {
+        Get.close(failedCloseTimes);
         Snackbar.failed(title: "Gagal", message: result.message, color: failedTypeColor);
       } else {
-        OTPDialog.failed(title: "Gagal", message: result.message);
+        Get.back();
+        OTPDialog.failed(title: "Gagal", message: result.message, onPressed: () => Get.close(failedCloseTimes));
       };
     }
   }

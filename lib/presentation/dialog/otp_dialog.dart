@@ -9,9 +9,9 @@ class OTPDialog {
       barrierDismissible: false,
     );
   }
-  static void failed({required String title, required String message}) {
+  static void failed({required String title, required String message, required Function()? onPressed}) {
     Get.dialog(
-      OTPFailedDialog(title: title, message: message),
+      OTPFailedDialog(title: title, message: message, onPressed: onPressed),
       barrierDismissible: false,
     );
   }
