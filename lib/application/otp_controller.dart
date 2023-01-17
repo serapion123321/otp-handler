@@ -43,7 +43,7 @@ class OTPController extends GetxController {
     OTPVar.seconds = 0;
     update();
   }
-
+  // Fungsi untuk generate kode OTP
   void createOTPGenerate({
     dynamic loadingState,
     required String apiUrl,
@@ -82,7 +82,7 @@ class OTPController extends GetxController {
 
     update();
   }
-
+  // Fungsi untuk validasi kode OTP
   void createOTPValidation({
     required String apiUrl,
     required String otpCode,
