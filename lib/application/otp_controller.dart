@@ -53,6 +53,8 @@ class OTPController extends GetxController {
     String? tokenCompanyOTP,
     String? wordOTP,
     dynamic routeDestination,
+    int failedCloseTimes = 1,
+    dynamic failedSnackbar,
   }) async {
     Map<String, dynamic> paramBody = {
       "token": token,
@@ -76,8 +78,8 @@ class OTPController extends GetxController {
       setOTPTimerStart();
       routeDestination;
     } else {
-      Get.back();
-      // Snackbar.failed(header: 'Gagal!', detail: OTPVar.universalDto.message);
+      Get.close(failedCloseTimes);
+      failedSnackbar;
     }
 
     update();
@@ -90,6 +92,8 @@ class OTPController extends GetxController {
     required String guid,
     required String apiKeyOTP,
     dynamic routeDestination,
+    int failedCloseTimes = 1,
+    dynamic failedSnackbar,
   }) async {
     OTPDialog.loading(title: "Validasi OTP", message: "Sedang proses validasi \nkode OTP");
     
@@ -100,13 +104,13 @@ class OTPController extends GetxController {
     };
 
     var result = await OTPRepository().createOTPValidation(apiUrl, paramBody, apiKeyOTP);
-    print("STATUS OTP: ${result.status}");
     if (result.status == 200) {
       setOTPTimerStop();
       Get.back(); 
       routeDestination;
     } else {
-      Get.back();
+      Get.close(failedCloseTimes);
+      failedSnackbar;
     }
   }
 }
