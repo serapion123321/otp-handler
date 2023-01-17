@@ -100,7 +100,8 @@ class OTPController extends GetxController {
     required String phoneNumber,
     required String guid,
     required String apiKeyOTP,
-    dynamic successDestination,
+    void onRoute,
+    void onController,
     int failedCloseTimes = 1,
     String? failedType = 'snackbar',
     Color? failedTypeColor,
@@ -118,7 +119,8 @@ class OTPController extends GetxController {
     if (result.status == 200) {
       setOTPTimerStop();
       Get.back(); 
-      successDestination;
+      onRoute;
+      onController;
     } else {
       if (failedType == 'snackbar') {
         Get.close(failedCloseTimes);
