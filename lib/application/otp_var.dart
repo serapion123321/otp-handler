@@ -4,7 +4,7 @@ class OTPVar {
   static ResponseDto respGenerateDto = ResponseDto(status: 0, message: '');
   static ResponseDto respValidateDto = ResponseDto(status: 0, message: '');
   static bool isOverTime = true;
-  static bool isLoading = false;
+  static bool isLoading = true;
   static int maxSeconds = 60;
   static int seconds = 60;
 }
