@@ -100,6 +100,7 @@ class OTPController extends GetxController {
     };
 
     var result = await OTPRepository().createOTPValidation(apiUrl, paramBody, apiKeyOTP);
+    print("STATUS OTP: ${result.status}");
     if (result.status == 200) {
       setOTPTimerStop();
       Get.back(); 
