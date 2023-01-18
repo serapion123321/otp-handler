@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:otp_package/application/otp_var.dart';
+import 'package:otp_package/infrastructure/dto/response_dto.dart';
 import 'package:otp_package/infrastructure/otp_repository.dart';
 import 'package:otp_package/presentation/dialog/otp_dialog.dart';
 import 'package:otp_package/presentation/snackbar/snackbar.dart';
@@ -94,19 +95,12 @@ class OTPController extends GetxController {
     update();
   }
   // Fungsi untuk validasi kode OTP
-  void createOTPValidation({
+  Future<ResponseDto> createOTPValidation({
     required String apiUrl,
     required String otpCode,
     required String phoneNumber,
     required String guid,
     required String apiKeyOTP,
-    String? setRoute,
-    Map<String, String>? setRouteParameters,
-    GetxController? onVoid,
-    int failedCloseTimes = 1,
-    String? failedType = 'snackbar',
-    Color? failedTypeColor,
-    dynamic failedDestination,
   }) async {
     OTPVar.isLoading = true;
     OTPDialog.loading(title: "Validasi OTP", message: "Sedang proses validasi \nkode OTP");
@@ -120,23 +114,57 @@ class OTPController extends GetxController {
     var result = await OTPRepository().createOTPValidation(apiUrl, paramBody, apiKeyOTP);
     if (result.status == 200) {
       setOTPTimerStop();
-      Future.delayed(Duration(seconds: 1), () {
-        Get.back();
-        OTPVar.isLoading = false;
-        if (setRoute != null) {
-          Get.offNamed(setRoute, parameters: setRouteParameters);
-        }
-        onVoid;
-      });
+      Get.back();
+      OTPVar.isLoading = false;
     } else {
-      if (failedType == 'snackbar') {
-        Get.close(failedCloseTimes);
-        Snackbar.failed(title: "Gagal!", message: result.message, color: failedTypeColor);
-      } else {
-        Get.back();
-        OTPDialog.failed(title: "Gagal!", message: result.message, onPressed: () => Get.close(failedCloseTimes));
-      };
+      Get.back();
       OTPVar.isLoading = false;
     }
+    return result;
   }
+  // void createOTPValidation({
+  //   required String apiUrl,
+  //   required String otpCode,
+  //   required String phoneNumber,
+  //   required String guid,
+  //   required String apiKeyOTP,
+  //   String? setRoute,
+  //   Map<String, String>? setRouteParameters,
+  //   GetxController? onVoid,
+  //   int failedCloseTimes = 1,
+  //   String? failedType = 'snackbar',
+  //   Color? failedTypeColor,
+  //   dynamic failedDestination,
+  // }) async {
+  //   OTPVar.isLoading = true;
+  //   OTPDialog.loading(title: "Validasi OTP", message: "Sedang proses validasi \nkode OTP");
+    
+  //   Map<String, dynamic> paramBody = {
+  //     "mobile": phoneNumber,
+  //     "otp": otpCode,
+  //     "guid": guid
+  //   };
+
+  //   var result = await OTPRepository().createOTPValidation(apiUrl, paramBody, apiKeyOTP);
+  //   if (result.status == 200) {
+  //     setOTPTimerStop();
+  //     Future.delayed(Duration(seconds: 1), () {
+  //       Get.back();
+  //       OTPVar.isLoading = false;
+  //       if (setRoute != null) {
+  //         Get.offNamed(setRoute, parameters: setRouteParameters);
+  //       }
+  //       onVoid;
+  //     });
+  //   } else {
+  //     if (failedType == 'snackbar') {
+  //       Get.close(failedCloseTimes);
+  //       Snackbar.failed(title: "Gagal!", message: result.message, color: failedTypeColor);
+  //     } else {
+  //       Get.back();
+  //       OTPDialog.failed(title: "Gagal!", message: result.message, onPressed: () => Get.close(failedCloseTimes));
+  //     };
+  //     OTPVar.isLoading = false;
+  //   }
+  // }
 }
