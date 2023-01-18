@@ -102,7 +102,7 @@ class OTPController extends GetxController {
     required String apiKeyOTP,
     String? setRoute,
     Map<String, String>? setRouteParameters,
-    void onVoid,
+    GetxController? onVoid,
     int failedCloseTimes = 1,
     String? failedType = 'snackbar',
     Color? failedTypeColor,
