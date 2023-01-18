@@ -45,6 +45,7 @@ class OTPController extends GetxController {
     update();
   }
   // Fungsi untuk generate kode OTP
+  // Fungsi untuk generate kode OTP
   Future<ResponseDto> createOTPGenerate({
     dynamic loadingState,
     required String apiUrl,
@@ -70,15 +71,14 @@ class OTPController extends GetxController {
       loadingState;
     }
 
-    var result = await OTPRepository().createOTPGenerate(apiUrl, paramBody);
+    OTPVar.respGenerateDto = await OTPRepository().createOTPGenerate(apiUrl, paramBody);
     if (OTPVar.respGenerateDto.status == 200) {
       Get.back();
       setOTPTimerStart();
     } else {
       Get.back();
     }
-    update();
-    return result;
+    return OTPVar.respGenerateDto;
   }
   // Fungsi untuk validasi kode OTP
   Future<ResponseDto> createOTPValidation({
