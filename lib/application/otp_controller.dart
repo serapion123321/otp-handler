@@ -54,7 +54,7 @@ class OTPController extends GetxController {
     required String phoneNumber,
     String? tokenCompanyOTP,
     String? wordOTP,
-    dynamic successDestination,
+    dynamic setRoute,
     int failedCloseTimes = 1,
     String? failedType = 'snackbar',
     Color? failedTypeColor,
@@ -80,7 +80,7 @@ class OTPController extends GetxController {
     if (OTPVar.respGenerateDto.status == 200) {
       Get.back();
       setOTPTimerStart();
-      successDestination;
+      setRoute;
     } else {
       if (failedType == 'snackbar') {
         Get.close(failedCloseTimes);
@@ -101,6 +101,7 @@ class OTPController extends GetxController {
     required String guid,
     required String apiKeyOTP,
     String? setRoute,
+    void onVoid,
     int failedCloseTimes = 1,
     String? failedType = 'snackbar',
     Color? failedTypeColor,
@@ -124,6 +125,7 @@ class OTPController extends GetxController {
         if (setRoute != null) {
           Get.offNamed(setRoute);
         }
+        onVoid;
       });
     } else {
       if (failedType == 'snackbar') {
