@@ -101,6 +101,7 @@ class OTPController extends GetxController {
     required String guid,
     required String apiKeyOTP,
     String? setRoute,
+    Map<String, String>? setRouteParameters,
     void onVoid,
     int failedCloseTimes = 1,
     String? failedType = 'snackbar',
@@ -123,7 +124,7 @@ class OTPController extends GetxController {
         Get.back();
         OTPVar.isLoading = false;
         if (setRoute != null) {
-          Get.offNamed(setRoute);
+          Get.offNamed(setRoute, parameters: setRouteParameters);
         }
         onVoid;
       });
