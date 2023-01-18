@@ -1,12 +1,10 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:otp_package/application/otp_var.dart';
 import 'package:otp_package/infrastructure/dto/response_dto.dart';
 import 'package:otp_package/infrastructure/otp_repository.dart';
 import 'package:otp_package/presentation/dialog/otp_dialog.dart';
-import 'package:otp_package/presentation/snackbar/snackbar.dart';
 
 class OTPController extends GetxController {
   static late Timer timer;
@@ -47,7 +45,7 @@ class OTPController extends GetxController {
     update();
   }
   // Fungsi untuk generate kode OTP
-  void createOTPGenerate({
+  Future<ResponseDto> createOTPGenerate({
     dynamic loadingState,
     required String apiUrl,
     required String token,
@@ -55,11 +53,6 @@ class OTPController extends GetxController {
     required String phoneNumber,
     String? tokenCompanyOTP,
     String? wordOTP,
-    dynamic setRoute,
-    int failedCloseTimes = 1,
-    String? failedType = 'snackbar',
-    Color? failedTypeColor,
-    dynamic failedDestination,
   }) async {
     Map<String, dynamic> paramBody = {
       "token": token,
@@ -77,22 +70,15 @@ class OTPController extends GetxController {
       loadingState;
     }
 
-    OTPVar.respGenerateDto = await OTPRepository().createOTPGenerate(apiUrl, paramBody);
+    var result = await OTPRepository().createOTPGenerate(apiUrl, paramBody);
     if (OTPVar.respGenerateDto.status == 200) {
       Get.back();
       setOTPTimerStart();
-      setRoute;
     } else {
-      if (failedType == 'snackbar') {
-        Get.close(failedCloseTimes);
-        Snackbar.failed(title: "Gagal!", message: OTPVar.respGenerateDto.message, color: failedTypeColor);
-      } else {
-        Get.back();
-        OTPDialog.failed(title: "Gagal!", message: OTPVar.respGenerateDto.message, onPressed: () => Get.close(failedCloseTimes));
-      };
+      Get.back();
     }
-
     update();
+    return result;
   }
   // Fungsi untuk validasi kode OTP
   Future<ResponseDto> createOTPValidation({
