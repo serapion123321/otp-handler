@@ -97,8 +97,8 @@ class OTPController extends GetxController {
       "guid": guid
     };
 
-    var result = await OTPRepository().createOTPValidation(apiUrl, paramBody, apiKeyOTP);
-    if (result.status == 200) {
+    OTPVar.respValidateDto = await OTPRepository().createOTPValidation(apiUrl, paramBody, apiKeyOTP);
+    if (OTPVar.respValidateDto.status == 200) {
       setOTPTimerStop();
       Get.back();
       OTPVar.isLoading = false;
@@ -106,7 +106,7 @@ class OTPController extends GetxController {
       Get.back();
       OTPVar.isLoading = false;
     }
-    return result;
+    return OTPVar.respValidateDto;
   }
   // void createOTPValidation({
   //   required String apiUrl,
