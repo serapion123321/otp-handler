@@ -14,35 +14,35 @@ T _$identity<T>(T value) => value;
 final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
 
-ResponseDto _$ResponseDtoFromJson(Map<String, dynamic> json) {
-  return _ResponseDto.fromJson(json);
+OtpResponseDto _$OtpResponseDtoFromJson(Map<String, dynamic> json) {
+  return _OtpResponseDto.fromJson(json);
 }
 
 /// @nodoc
-mixin _$ResponseDto {
+mixin _$OtpResponseDto {
   int get status => throw _privateConstructorUsedError;
   String get message => throw _privateConstructorUsedError;
   dynamic get data => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
-  $ResponseDtoCopyWith<ResponseDto> get copyWith =>
+  $OtpResponseDtoCopyWith<OtpResponseDto> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $ResponseDtoCopyWith<$Res> {
-  factory $ResponseDtoCopyWith(
-          ResponseDto value, $Res Function(ResponseDto) then) =
-      _$ResponseDtoCopyWithImpl<$Res, ResponseDto>;
+abstract class $OtpResponseDtoCopyWith<$Res> {
+  factory $OtpResponseDtoCopyWith(
+          OtpResponseDto value, $Res Function(OtpResponseDto) then) =
+      _$OtpResponseDtoCopyWithImpl<$Res, OtpResponseDto>;
   @useResult
   $Res call({int status, String message, dynamic data});
 }
 
 /// @nodoc
-class _$ResponseDtoCopyWithImpl<$Res, $Val extends ResponseDto>
-    implements $ResponseDtoCopyWith<$Res> {
-  _$ResponseDtoCopyWithImpl(this._value, this._then);
+class _$OtpResponseDtoCopyWithImpl<$Res, $Val extends OtpResponseDto>
+    implements $OtpResponseDtoCopyWith<$Res> {
+  _$OtpResponseDtoCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
@@ -74,22 +74,22 @@ class _$ResponseDtoCopyWithImpl<$Res, $Val extends ResponseDto>
 }
 
 /// @nodoc
-abstract class _$$_ResponseDtoCopyWith<$Res>
-    implements $ResponseDtoCopyWith<$Res> {
-  factory _$$_ResponseDtoCopyWith(
-          _$_ResponseDto value, $Res Function(_$_ResponseDto) then) =
-      __$$_ResponseDtoCopyWithImpl<$Res>;
+abstract class _$$_OtpResponseDtoCopyWith<$Res>
+    implements $OtpResponseDtoCopyWith<$Res> {
+  factory _$$_OtpResponseDtoCopyWith(
+          _$_OtpResponseDto value, $Res Function(_$_OtpResponseDto) then) =
+      __$$_OtpResponseDtoCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({int status, String message, dynamic data});
 }
 
 /// @nodoc
-class __$$_ResponseDtoCopyWithImpl<$Res>
-    extends _$ResponseDtoCopyWithImpl<$Res, _$_ResponseDto>
-    implements _$$_ResponseDtoCopyWith<$Res> {
-  __$$_ResponseDtoCopyWithImpl(
-      _$_ResponseDto _value, $Res Function(_$_ResponseDto) _then)
+class __$$_OtpResponseDtoCopyWithImpl<$Res>
+    extends _$OtpResponseDtoCopyWithImpl<$Res, _$_OtpResponseDto>
+    implements _$$_OtpResponseDtoCopyWith<$Res> {
+  __$$_OtpResponseDtoCopyWithImpl(
+      _$_OtpResponseDto _value, $Res Function(_$_OtpResponseDto) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -99,7 +99,7 @@ class __$$_ResponseDtoCopyWithImpl<$Res>
     Object? message = null,
     Object? data = freezed,
   }) {
-    return _then(_$_ResponseDto(
+    return _then(_$_OtpResponseDto(
       status: null == status
           ? _value.status
           : status // ignore: cast_nullable_to_non_nullable
@@ -118,12 +118,12 @@ class __$$_ResponseDtoCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$_ResponseDto implements _ResponseDto {
-  const _$_ResponseDto(
+class _$_OtpResponseDto implements _OtpResponseDto {
+  const _$_OtpResponseDto(
       {required this.status, required this.message, this.data = null});
 
-  factory _$_ResponseDto.fromJson(Map<String, dynamic> json) =>
-      _$$_ResponseDtoFromJson(json);
+  factory _$_OtpResponseDto.fromJson(Map<String, dynamic> json) =>
+      _$$_OtpResponseDtoFromJson(json);
 
   @override
   final int status;
@@ -135,14 +135,14 @@ class _$_ResponseDto implements _ResponseDto {
 
   @override
   String toString() {
-    return 'ResponseDto(status: $status, message: $message, data: $data)';
+    return 'OtpResponseDto(status: $status, message: $message, data: $data)';
   }
 
   @override
   bool operator ==(dynamic other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_ResponseDto &&
+            other is _$_OtpResponseDto &&
             (identical(other.status, status) || other.status == status) &&
             (identical(other.message, message) || other.message == message) &&
             const DeepCollectionEquality().equals(other.data, data));
@@ -156,25 +156,25 @@ class _$_ResponseDto implements _ResponseDto {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$_ResponseDtoCopyWith<_$_ResponseDto> get copyWith =>
-      __$$_ResponseDtoCopyWithImpl<_$_ResponseDto>(this, _$identity);
+  _$$_OtpResponseDtoCopyWith<_$_OtpResponseDto> get copyWith =>
+      __$$_OtpResponseDtoCopyWithImpl<_$_OtpResponseDto>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$_ResponseDtoToJson(
+    return _$$_OtpResponseDtoToJson(
       this,
     );
   }
 }
 
-abstract class _ResponseDto implements ResponseDto {
-  const factory _ResponseDto(
+abstract class _OtpResponseDto implements OtpResponseDto {
+  const factory _OtpResponseDto(
       {required final int status,
       required final String message,
-      final dynamic data}) = _$_ResponseDto;
+      final dynamic data}) = _$_OtpResponseDto;
 
-  factory _ResponseDto.fromJson(Map<String, dynamic> json) =
-      _$_ResponseDto.fromJson;
+  factory _OtpResponseDto.fromJson(Map<String, dynamic> json) =
+      _$_OtpResponseDto.fromJson;
 
   @override
   int get status;
@@ -184,6 +184,6 @@ abstract class _ResponseDto implements ResponseDto {
   dynamic get data;
   @override
   @JsonKey(ignore: true)
-  _$$_ResponseDtoCopyWith<_$_ResponseDto> get copyWith =>
+  _$$_OtpResponseDtoCopyWith<_$_OtpResponseDto> get copyWith =>
       throw _privateConstructorUsedError;
 }

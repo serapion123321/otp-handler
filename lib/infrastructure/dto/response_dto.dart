@@ -3,12 +3,12 @@ part 'response_dto.freezed.dart';
 part 'response_dto.g.dart';
 
 @freezed
-class ResponseDto with _$ResponseDto {
-  const factory ResponseDto({
+class OtpResponseDto with _$OtpResponseDto {
+  const factory OtpResponseDto({
     required int status,
     required String message,
     @Default(null) dynamic data,
-  }) = _ResponseDto;
+  }) = _OtpResponseDto;
 
-  factory ResponseDto.fromJson(Map<String, Object?> json, Map map) => _$ResponseDtoFromJson(json);
+  factory OtpResponseDto.fromJson(Map<String, Object?> json, Map map) => _$OtpResponseDtoFromJson(json);
 }

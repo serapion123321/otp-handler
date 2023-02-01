@@ -5,7 +5,7 @@ import 'package:otp_package/infrastructure/dto/response_dto.dart';
 
 class OTPRepository implements IOTPRepository {
   @override
-  Future<ResponseDto> createOTPGenerate(String paramUrl, Map<String, dynamic> paramBody) {
+  Future<OtpResponseDto> createOTPGenerate(String paramUrl, Map<String, dynamic> paramBody) {
     return Dio().post(
       paramUrl,
       data: paramBody,
@@ -17,14 +17,14 @@ class OTPRepository implements IOTPRepository {
         }
       )
     ).then((value) async {
-      return ResponseDto(status: value.statusCode!, message: value.data['detail'] ?? '', data: value.data);
+      return OtpResponseDto(status: value.statusCode!, message: value.data['detail'] ?? '', data: value.data);
     }).onError((DioError e, stackTrace) async {
-      return ResponseDto(status: e.response!.statusCode!, message: e.response!.data['detail'] ?? "Masalah tidak diketahui", data: null);
+      return OtpResponseDto(status: e.response!.statusCode!, message: e.response!.data['detail'] ?? "Masalah tidak diketahui", data: null);
     });
   }
   
   @override
-  Future<ResponseDto> createOTPValidation(String paramUrl, Map<String, dynamic> paramBody, String paramApiKeyOTP) async {
+  Future<OtpResponseDto> createOTPValidation(String paramUrl, Map<String, dynamic> paramBody, String paramApiKeyOTP) async {
     return Dio().post(
       paramUrl,
       data: paramBody,
@@ -36,9 +36,9 @@ class OTPRepository implements IOTPRepository {
         }
       )
     ).then((value) async {
-      return ResponseDto(status: value.statusCode!, message: value.data['detail'] ?? '', data: value.data);
+      return OtpResponseDto(status: value.statusCode!, message: value.data['detail'] ?? '', data: value.data);
     }).onError((DioError e, stackTrace) async {
-      return ResponseDto(status: e.response!.statusCode!, message: e.response!.data['detail'] ?? "Masalah tidak diketahui", data: null);
+      return OtpResponseDto(status: e.response!.statusCode!, message: e.response!.data['detail'] ?? "Masalah tidak diketahui", data: null);
     });
   }
   

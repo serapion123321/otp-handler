@@ -46,7 +46,7 @@ class OTPController extends GetxController {
   }
   // Fungsi untuk generate kode OTP
   // Fungsi untuk generate kode OTP
-  Future<ResponseDto> createOTPGenerate({
+  Future<OtpResponseDto> createOTPGenerate({
     dynamic loadingState,
     required String apiUrl,
     required String token,
@@ -81,7 +81,7 @@ class OTPController extends GetxController {
     return OTPVar.respGenerateDto;
   }
   // Fungsi untuk validasi kode OTP
-  Future<ResponseDto> createOTPValidation({
+  Future<OtpResponseDto> createOTPValidation({
     required String apiUrl,
     required String otpCode,
     required String phoneNumber,
