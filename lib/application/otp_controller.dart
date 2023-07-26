@@ -54,6 +54,7 @@ class OTPController extends GetxController {
     required String phoneNumber,
     String? tokenCompanyOTP,
     String? wordOTP,
+    String? type,
   }) async {
     Map<String, dynamic> paramBody = {
       "token": token,
@@ -61,7 +62,7 @@ class OTPController extends GetxController {
       "mobile": phoneNumber,
       "number": true,
       "companyToken": tokenCompanyOTP,
-      "type": "Unofficial",
+      "type": type ?? "Unofficial",
       "message": wordOTP,
       "length": 6,
     };
