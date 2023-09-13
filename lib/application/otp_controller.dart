@@ -9,16 +9,6 @@ import 'package:otp_package/presentation/dialog/otp_dialog.dart';
 class OTPController extends GetxController {
   static late Timer timer;
 
-  // void setOTPTimerStart() {
-  //   OTPVar.seconds = 60;
-  //   update();
-  // }
-
-  // void setOTPTimerStop() {
-  //   OTPVar.seconds = 0;
-  //   update();
-  // }
-
   void setOTPTimerStart() {
     OTPVar.isOverTime = false;
     OTPVar.seconds = 60;
@@ -45,16 +35,16 @@ class OTPController extends GetxController {
     update();
   }
   // Fungsi untuk generate kode OTP
-  // Fungsi untuk generate kode OTP
   Future<OtpResponseDto> createOTPGenerate({
     dynamic loadingState,
     required String apiUrl,
     required String token,
     required String apiKeyOTP,
     required String phoneNumber,
-    String? tokenCompanyOTP,
-    String? wordOTP,
+    required String tokenCompanyOTP,
+    required String wordOTP,
     String? type,
+    String? email,
   }) async {
     Map<String, dynamic> paramBody = {
       "token": token,
@@ -65,6 +55,7 @@ class OTPController extends GetxController {
       "type": type ?? "Unofficial",
       "message": wordOTP,
       "length": 6,
+      "email": email
     };
     if (loadingState == null) {
       OTPDialog.loading(title: "Loading!", message: "Sedang proses meminta \nkode OTP");
@@ -88,12 +79,14 @@ class OTPController extends GetxController {
     required String phoneNumber,
     required String guid,
     required String apiKeyOTP,
+    String? email,
   }) async {
     OTPVar.isLoading = true;
     OTPDialog.loading(title: "Validasi OTP", message: "Sedang proses validasi \nkode OTP");
     
     Map<String, dynamic> paramBody = {
       "mobile": phoneNumber,
+      "email": email,
       "otp": otpCode,
       "guid": guid
     };
@@ -109,49 +102,4 @@ class OTPController extends GetxController {
     }
     return OTPVar.respValidateDto;
   }
-  // void createOTPValidation({
-  //   required String apiUrl,
-  //   required String otpCode,
-  //   required String phoneNumber,
-  //   required String guid,
-  //   required String apiKeyOTP,
-  //   String? setRoute,
-  //   Map<String, String>? setRouteParameters,
-  //   GetxController? onVoid,
-  //   int failedCloseTimes = 1,
-  //   String? failedType = 'snackbar',
-  //   Color? failedTypeColor,
-  //   dynamic failedDestination,
-  // }) async {
-  //   OTPVar.isLoading = true;
-  //   OTPDialog.loading(title: "Validasi OTP", message: "Sedang proses validasi \nkode OTP");
-    
-  //   Map<String, dynamic> paramBody = {
-  //     "mobile": phoneNumber,
-  //     "otp": otpCode,
-  //     "guid": guid
-  //   };
-
-  //   var result = await OTPRepository().createOTPValidation(apiUrl, paramBody, apiKeyOTP);
-  //   if (result.status == 200) {
-  //     setOTPTimerStop();
-  //     Future.delayed(Duration(seconds: 1), () {
-  //       Get.back();
-  //       OTPVar.isLoading = false;
-  //       if (setRoute != null) {
-  //         Get.offNamed(setRoute, parameters: setRouteParameters);
-  //       }
-  //       onVoid;
-  //     });
-  //   } else {
-  //     if (failedType == 'snackbar') {
-  //       Get.close(failedCloseTimes);
-  //       Snackbar.failed(title: "Gagal!", message: result.message, color: failedTypeColor);
-  //     } else {
-  //       Get.back();
-  //       OTPDialog.failed(title: "Gagal!", message: result.message, onPressed: () => Get.close(failedCloseTimes));
-  //     };
-  //     OTPVar.isLoading = false;
-  //   }
-  // }
 }
