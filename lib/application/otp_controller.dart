@@ -55,7 +55,8 @@ class OTPController extends GetxController {
       "type": type ?? "Unofficial",
       "message": wordOTP,
       "length": 6,
-      "email": email
+      "email": email,
+      "isBroadcast": false
     };
     if (loadingState == null) {
       OTPDialog.loading(title: "Loading!", message: "Sedang proses meminta \nkode OTP");
@@ -86,7 +87,6 @@ class OTPController extends GetxController {
     
     Map<String, dynamic> paramBody = {
       "mobile": phoneNumber,
-      "email": email,
       "otp": otpCode,
       "guid": guid
     };
