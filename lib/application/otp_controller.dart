@@ -45,26 +45,40 @@ class OTPController extends GetxController {
     required String wordOTP,
     String? type,
     String? email,
+    int? expirationTime,
+    required String accessToken,
   }) async {
-    Map<String, dynamic> paramBody = {
-      "token": token,
-      "apiKeyOtp": apiKeyOTP,
-      "mobile": phoneNumber,
-      "number": true,
-      "companyToken": tokenCompanyOTP,
-      "type": type ?? "Unofficial",
-      "message": wordOTP,
-      "length": 6,
-      "email": email,
-      "isBroadcast": false
-    };
+    Map<String, dynamic> paramBody = {};
+    if(type == "OfficialWhatsapp"){
+      /// OTP Taufik
+      paramBody = {
+        "To": phoneNumber,
+        "Type": type,
+        "ExpirationTime": expirationTime ?? 120
+      };
+    } else {
+      /// OTP Dian
+      paramBody = {
+        "token": token,
+        "apiKeyOtp": apiKeyOTP,
+        "mobile": phoneNumber,
+        "number": true,
+        "companyToken": tokenCompanyOTP,
+        "type": type,
+        "message": wordOTP,
+        "length": 6,
+        "email": email,
+        "isBroadcast": false,
+      };
+    }
+
     if (loadingState == null) {
       OTPDialog.loading(title: "Loading!", message: "Sedang proses meminta \nkode OTP");
     } else {
       loadingState;
     }
 
-    OTPVar.respGenerateDto = await OTPRepository().createOTPGenerate(apiUrl, paramBody);
+    OTPVar.respGenerateDto = await OTPRepository().createOTPGenerate(apiUrl, accessToken, paramBody);
     if (OTPVar.respGenerateDto.status == 200) {
       Get.back();
       setOTPTimerStart();
