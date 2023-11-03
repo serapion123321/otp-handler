@@ -104,7 +104,7 @@ class OTPController extends GetxController {
     OTPVar.isLoading = true;
     OTPDialog.loading(title: "Validasi OTP", message: "Sedang proses validasi \nkode OTP");
 
-    if(type == "OfficialWhatsapp"){
+    if(type == "whatsapp"){
       paramBody = {
         "Id": id,
         "Code": otpCode

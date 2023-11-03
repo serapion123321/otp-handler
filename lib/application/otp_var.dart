@@ -5,6 +5,5 @@ class OTPVar {
   static OtpResponseDto respValidateDto = OtpResponseDto(status: 0, message: '');
   static bool isOverTime = true;
   static bool isLoading = true;
-  static int maxSeconds = 60;
-  static int seconds = 60;
+  static int seconds = 120;
 }
