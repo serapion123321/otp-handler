@@ -42,22 +42,39 @@ class OTPRepository implements IOTPRepository {
   }
   
   @override
-  Future<OtpResponseDto> createOTPValidation(String paramUrl, Map<String, dynamic> paramBody, String paramApiKeyOTP) async {
-    return Dio().post(
-      paramUrl,
-      data: paramBody,
-      options: Options(
-        headers: {
-          "content-type": "application/json",
-          "Authorization": "Basic ${base64.encode(utf8.encode('hjex2:$paramApiKeyOTP'))}",
-          "Accept": "/"
-        }
-      )
-    ).then((value) async {
-      return OtpResponseDto(status: value.statusCode!, message: value.data['detail'] ?? '', data: value.data);
-    }).onError((DioError e, stackTrace) async {
-      return OtpResponseDto(status: e.response!.statusCode!, message: e.response!.data['detail'] ?? "Masalah tidak diketahui", data: null);
-    });
+  Future<OtpResponseDto> createOTPValidation(String paramUrl, Map<String, dynamic> paramBody, String paramApiKeyOTP, String type, String accessToken) async {
+    if(type == 'OfficialWhatsapp'){
+      return Dio().post(
+          paramUrl,
+          data: paramBody,
+          options: Options(
+            headers: {
+              "Authorization": "Bearer $accessToken",
+            },
+          )
+      ).then((value) async {
+        return OtpResponseDto(status: value.statusCode!, message: value.data['detail'] ?? '', data: value.data);
+      }).onError((DioError e, stackTrace) async {
+        return OtpResponseDto(status: e.response!.statusCode!, message: e.response!.data['detail'] ?? "Masalah tidak diketahui", data: null);
+      });
+    } else {
+      return Dio().post(
+          paramUrl,
+          data: paramBody,
+          options: Options(
+              headers: {
+                "content-type": "application/json",
+                "Authorization": "Basic ${base64.encode(utf8.encode('hjex2:$paramApiKeyOTP'))}",
+                "Accept": "/"
+              }
+          )
+      ).then((value) async {
+        return OtpResponseDto(status: value.statusCode!, message: value.data['detail'] ?? '', data: value.data);
+      }).onError((DioError e, stackTrace) async {
+        return OtpResponseDto(status: e.response!.statusCode!, message: e.response!.data['detail'] ?? "Masalah tidak diketahui", data: null);
+      });
+    }
+
   }
   
 }

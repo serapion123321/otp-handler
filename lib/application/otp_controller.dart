@@ -95,17 +95,29 @@ class OTPController extends GetxController {
     required String guid,
     required String apiKeyOTP,
     String? email,
+    String? id,
+    required String type,
+    required String accessToken,
   }) async {
+
+    Map<String, dynamic> paramBody = {};
     OTPVar.isLoading = true;
     OTPDialog.loading(title: "Validasi OTP", message: "Sedang proses validasi \nkode OTP");
-    
-    Map<String, dynamic> paramBody = {
-      "mobile": phoneNumber,
-      "otp": otpCode,
-      "guid": guid
-    };
 
-    OTPVar.respValidateDto = await OTPRepository().createOTPValidation(apiUrl, paramBody, apiKeyOTP);
+    if(type == "OfficialWhatsapp"){
+      paramBody = {
+        "Id": id,
+        "Code": otpCode
+      };
+    } else {
+      paramBody = {
+        "mobile": phoneNumber,
+        "otp": otpCode,
+        "guid": guid
+      };
+    }
+
+    OTPVar.respValidateDto = await OTPRepository().createOTPValidation(apiUrl, paramBody, apiKeyOTP, type, accessToken);
     if (OTPVar.respValidateDto.status == 200) {
       setOTPTimerStop();
       Get.back();
