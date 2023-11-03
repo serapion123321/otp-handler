@@ -6,7 +6,7 @@ import 'package:otp_package/infrastructure/dto/response_dto.dart';
 class OTPRepository implements IOTPRepository {
   @override
   Future<OtpResponseDto> createOTPGenerate(String paramUrl, String accessToken, Map<String, dynamic> paramBody) {
-    if(paramBody['type'] == 'OfficialWhatsapp'){
+    if(paramBody['Type'] == 'OfficialWhatsapp'){
       /// OTP Taufik
       return Dio().post(
           paramUrl,
