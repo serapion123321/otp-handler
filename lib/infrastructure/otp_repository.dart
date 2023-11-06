@@ -44,7 +44,7 @@ class OTPRepository implements IOTPRepository {
   @override
   Future<OtpResponseDto> createOTPValidation(String paramUrl, Map<String, dynamic> paramBody, String paramApiKeyOTP, String type, String accessToken) async {
     if(type == 'whatsapp'){
-      return Dio().post(
+      return Dio().put(
           paramUrl,
           data: paramBody,
           options: Options(
