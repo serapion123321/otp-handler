@@ -72,18 +72,17 @@ class OTPController extends GetxController {
       };
     }
 
-    if (loadingState == null) {
-      OTPDialog.loading(title: "Loading!", message: "Sedang proses meminta \nkode OTP");
-    } else {
-      loadingState;
-    }
+    OTPVar.isLoading = true;
+    OTPDialog.loading(title: "Loading!", message: "Sedang proses meminta \nkode OTP");
 
     OTPVar.respGenerateDto = await OTPRepository().createOTPGenerate(apiUrl, accessToken, paramBody);
     if (OTPVar.respGenerateDto.status == 200) {
       Get.back();
       setOTPTimerStart();
+      OTPVar.isLoading = false;
     } else {
       Get.back();
+      OTPVar.isLoading = false;
     }
     return OTPVar.respGenerateDto;
   }
