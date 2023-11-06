@@ -11,7 +11,7 @@ class OTPController extends GetxController {
 
   void setOTPTimerStart() {
     OTPVar.isOverTime = false;
-    OTPVar.seconds = 130;
+    OTPVar.seconds = 180;
     timer = Timer.periodic(
       const Duration(seconds: 1),
       (Timer timer) async {
