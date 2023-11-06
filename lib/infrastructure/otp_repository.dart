@@ -17,9 +17,9 @@ class OTPRepository implements IOTPRepository {
             },
           )
       ).then((value) async {
-        return OtpResponseDto(status: value.statusCode!, message: value.data['detail'] ?? '', data: value.data);
+        return OtpResponseDto(status: value.statusCode!, message: value.data['Detail'] ?? '', data: value.data);
       }).onError((DioError e, stackTrace) async {
-        return OtpResponseDto(status: e.response!.statusCode!, message: e.response!.data['detail'] ?? "Masalah tidak diketahui", data: null);
+        return OtpResponseDto(status: e.response!.statusCode!, message: e.response!.data['Detail'] ?? "Masalah tidak diketahui", data: null);
       });
     } else {
       /// OTP Dian
@@ -53,9 +53,9 @@ class OTPRepository implements IOTPRepository {
             },
           )
       ).then((value) async {
-        return OtpResponseDto(status: value.statusCode!, message: value.data['detail'] ?? '', data: value.data);
+        return OtpResponseDto(status: value.statusCode!, message: value.data['Detail'] ?? '', data: value.data);
       }).onError((DioError e, stackTrace) async {
-        return OtpResponseDto(status: e.response!.statusCode!, message: e.response!.data['detail'] ?? "Masalah tidak diketahui", data: null);
+        return OtpResponseDto(status: e.response!.statusCode!, message: e.response!.data['Detail'] ?? "Masalah tidak diketahui", data: null);
       });
     } else {
       return Dio().post(
