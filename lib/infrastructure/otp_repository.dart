@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:otp_package/domain/i_otp_repository.dart';
 import 'package:otp_package/infrastructure/dto/response_dto.dart';
@@ -19,7 +20,12 @@ class OTPRepository implements IOTPRepository {
       ).then((value) async {
         return OtpResponseDto(status: value.statusCode!, message: value.data['Detail'] ?? '', data: value.data);
       }).onError((DioError e, stackTrace) async {
-        return OtpResponseDto(status: e.response?.statusCode ?? 0, message: e.response?.data['Detail'] ?? "Masalah tidak diketahui", data: null);
+        try{
+          return OtpResponseDto(status: e.response?.statusCode ?? 0, message: e.response?.data['Detail'] ?? "Sedang terjadi kendala, mohon coba lagi", data: null);
+        } catch(er){
+          log(er.toString());
+          return OtpResponseDto(status: 0, message: "Sedang terjadi kendala, mohon coba lagi", data: null);
+        }
       });
     } else {
       /// OTP Dian
@@ -36,7 +42,12 @@ class OTPRepository implements IOTPRepository {
       ).then((value) async {
         return OtpResponseDto(status: value.statusCode!, message: value.data['detail'] ?? '', data: value.data);
       }).onError((DioError e, stackTrace) async {
-        return OtpResponseDto(status: e.response?.statusCode ?? 0, message: e.response?.data['detail'] ?? "Masalah tidak diketahui", data: null);
+        try{
+          return OtpResponseDto(status: e.response?.statusCode ?? 0, message: e.response?.data['Detail'] ?? "Sedang terjadi kendala, mohon coba lagi", data: null);
+        } catch(er){
+          log(er.toString());
+          return OtpResponseDto(status: 0, message: "Sedang terjadi kendala, mohon coba lagi", data: null);
+        }
       });
     }
   }
@@ -55,7 +66,12 @@ class OTPRepository implements IOTPRepository {
       ).then((value) async {
         return OtpResponseDto(status: value.statusCode!, message: value.data['Detail'] ?? '', data: value.data);
       }).onError((DioError e, stackTrace) async {
-        return OtpResponseDto(status: e.response?.statusCode ?? 0, message: e.response?.data['Detail'] ?? "Masalah tidak diketahui", data: null);
+        try{
+          return OtpResponseDto(status: e.response?.statusCode ?? 0, message: e.response?.data['Detail'] ?? "Sedang terjadi kendala, mohon coba lagi", data: null);
+        } catch(er){
+          log(er.toString());
+          return OtpResponseDto(status: 0, message: "Sedang terjadi kendala, mohon coba lagi", data: null);
+        }
       });
     } else {
       return Dio().post(
@@ -71,7 +87,12 @@ class OTPRepository implements IOTPRepository {
       ).then((value) async {
         return OtpResponseDto(status: value.statusCode!, message: value.data['detail'] ?? '', data: value.data);
       }).onError((DioError e, stackTrace) async {
-        return OtpResponseDto(status: e.response?.statusCode ?? 0, message: e.response?.data['detail'] ?? "Masalah tidak diketahui", data: null);
+        try{
+          return OtpResponseDto(status: e.response?.statusCode ?? 0, message: e.response?.data['Detail'] ?? "Sedang terjadi kendala, mohon coba lagi", data: null);
+        } catch(er){
+          log(er.toString());
+          return OtpResponseDto(status: 0, message: "Sedang terjadi kendala, mohon coba lagi", data: null);
+        }
       });
     }
 
