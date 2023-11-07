@@ -21,7 +21,11 @@ class OTPRepository implements IOTPRepository {
         return OtpResponseDto(status: value.statusCode!, message: value.data['Detail'] ?? '', data: value.data);
       }).onError((DioError e, stackTrace) async {
         try{
-          return OtpResponseDto(status: e.response?.statusCode ?? 0, message: e.response?.data['Detail'] ?? "Sedang terjadi kendala, mohon coba lagi", data: null);
+          if(e.response?.statusCode == 429 || e.response?.statusCode == 428){
+            return OtpResponseDto(status: e.response?.statusCode ?? 0, message: e.response?.data['Detail'] ?? "Sedang terjadi kendala, mohon coba lagi", data: null);
+          } else {
+            return OtpResponseDto(status: e.response?.statusCode ?? 0, message: "Mohon coba beberapa saat lagi", data: null);
+          }
         } catch(er){
           log(er.toString());
           return OtpResponseDto(status: 0, message: "Sedang terjadi kendala, mohon coba lagi", data: null);
