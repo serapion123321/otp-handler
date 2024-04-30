@@ -22,7 +22,7 @@ class OTPRepository implements IOTPRepository {
       }).onError((DioError e, stackTrace) async {
         try{
           if(e.response?.statusCode == 429 || e.response?.statusCode == 428){
-            return OtpResponseDto(status: e.response?.statusCode ?? 0, message: "Mohon coba beberapa saat lagi", data: null);
+            return OtpResponseDto(status: e.response?.statusCode ?? 0, message: "Permintaan OTP bisa dilakukan kembali setelah 3 menit", data: null);
           } else {
             return OtpResponseDto(status: e.response?.statusCode ?? 0, message: e.response?.data['Detail'] ?? "Sedang terjadi kendala, mohon coba lagi", data: null);
           }
