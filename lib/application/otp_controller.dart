@@ -40,37 +40,24 @@ class OTPController extends GetxController {
     required String apiUrl,
     required String token,
     required String apiKeyOTP,
-    required String phoneNumber,
-    required String tokenCompanyOTP,
-    required String wordOTP,
+    required String to, /// can be email / phone number
     String? type,
+    /*
+      2 Type :
+      OfficialWhatsapp
+      GoogleEmail
+     */
     String? email,
     int? expirationTime,
     required String accessToken,
   }) async {
     Map<String, dynamic> paramBody = {};
-    if(type == "OfficialWhatsapp"){
-      /// OTP Taufik
-      paramBody = {
-        "To": phoneNumber,
-        "Type": type,
-        "ExpirationTime": expirationTime ?? 120
-      };
-    } else {
-      /// OTP Dian
-      paramBody = {
-        "token": token,
-        "apiKeyOtp": apiKeyOTP,
-        "mobile": phoneNumber,
-        "number": true,
-        "companyToken": tokenCompanyOTP,
-        "type": type,
-        "message": wordOTP,
-        "length": 6,
-        "email": email,
-        "isBroadcast": false,
-      };
-    }
+
+    paramBody = {
+      "To": to,
+      "Type": type,
+      "ExpirationTime": expirationTime ?? 120
+    };
 
     OTPVar.isLoading = true;
     OTPDialog.loading(title: "Loading!", message: "Sedang proses meminta \nkode OTP");
@@ -90,11 +77,7 @@ class OTPController extends GetxController {
   Future<OtpResponseDto> createOTPValidation({
     required String apiUrl,
     required String otpCode,
-    required String phoneNumber,
-    required String guid,
-    required String apiKeyOTP,
-    String? email,
-    String? id,
+    required String id,
     required String type,
     required String accessToken,
   }) async {
@@ -103,20 +86,12 @@ class OTPController extends GetxController {
     OTPVar.isLoading = true;
     OTPDialog.loading(title: "Validasi OTP", message: "Sedang proses validasi \nkode OTP");
 
-    if(type == "whatsapp"){
-      paramBody = {
-        "Id": id,
-        "Code": otpCode
-      };
-    } else {
-      paramBody = {
-        "mobile": phoneNumber,
-        "otp": otpCode,
-        "guid": guid
-      };
-    }
+    paramBody = {
+      "Id": id,
+      "Code": otpCode
+    };
 
-    OTPVar.respValidateDto = await OTPRepository().createOTPValidation(apiUrl, paramBody, apiKeyOTP, type, accessToken);
+    OTPVar.respValidateDto = await OTPRepository().createOTPValidation(apiUrl, paramBody, type, accessToken);
     if (OTPVar.respValidateDto.status == 200) {
       setOTPTimerStop();
       Get.back();
